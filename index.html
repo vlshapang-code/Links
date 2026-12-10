@@ -11,8 +11,9 @@
   1. TEXT      : <h1 class="name"> and <p class="tagline">  (further down in
                  the <body>, both marked with EDIT comments)
   2. LINKS     : profile hrefs live inside <nav>; DJ set hrefs live in the
-                 <aside class="sets"> right after it. Add a new set by
-                 copying one of its <li> rows.
+                 <aside class="sets"> right after it, and
+                 publications in <aside class="sets sets--pubs"> below
+                 that. Add an entry by copying one of a list's <li> rows.
   3. META      : <title>, <meta name="description">, and the og:/twitter:
                  tags just below (swap YOUR_SITE_URL and the og-image path)
   4. BOOKING   : the "Book Now" form near the end of <body> already POSTs to
@@ -536,17 +537,35 @@
   .sets-list::-webkit-scrollbar { width: 6px; }
   .sets-list::-webkit-scrollbar-thumb { background: var(--line-lift); border-radius: 3px; }
 
-  /* wide screens: DJ Sets sits to the right of the link tree, same height */
-  @media (min-width: 54rem) {
+  /* Publications mirrors DJ Sets: title right-aligned, rule on its left */
+  .sets--pubs .sets-title { flex-direction: row-reverse; }
+  .sets--pubs .sets-title::after { background: linear-gradient(270deg, var(--line-lift), transparent); }
+
+  /* placeholder row while a list is empty */
+  .sets-empty {
+    display: grid;
+    place-items: center;
+    min-height: 60px;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* wide screens: link tree stays centred, Publications on the left and
+     DJ Sets on the right, both the same height as the link tree */
+  @media (min-width: 76rem) {
     .card {
-      max-width: calc(480px + 2.5rem + 320px);
+      max-width: calc(300px + 2.5rem + 480px + 2.5rem + 300px);
       display: grid;
-      grid-template-columns: 480px 320px;
+      grid-template-columns: 300px 480px 300px;
       column-gap: 2.5rem;
     }
-    .card > * { grid-column: 1; }
+    .card > * { grid-column: 2; }
     .card > .sets {
-      grid-column: 2;
+      grid-column: 3;
       grid-row: 4;                   /* the <nav> row */
       margin: 0;
       position: relative;
@@ -562,6 +581,7 @@
       max-height: none;
       margin: -4px;
     }
+    .card > .sets.sets--pubs { grid-column: 1; }
   }
 
   /* ---------- footer ------------------------------------------------------ */
@@ -762,6 +782,25 @@
         </a>
       </li>
 
+    </ul>
+  </aside>
+
+  <!-- ===== PUBLICATIONS — add a paper by copying the commented row below,
+       then delete the "Coming soon" placeholder ======================== -->
+  <aside class="sets sets--pubs reveal" style="--i:10" aria-labelledby="pubs-title">
+    <h2 class="sets-title" id="pubs-title">Publications</h2>
+    <ul class="links sets-list">
+      <li class="sets-empty">Coming soon</li>
+      <!--
+      <li class="row row--set1">
+        <a href="PAPER_URL" target="_blank" rel="noopener noreferrer" aria-label="FULL PAPER TITLE — opens in a new tab">
+          <span class="num" aria-hidden="true">01</span>
+          <svg class="glyph glyph--stroke" aria-hidden="true" focusable="false"><use href="#i-epk"></use></svg>
+          <span class="label">Short Title</span>
+          <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
+        </a>
+      </li>
+      -->
     </ul>
   </aside>
 
