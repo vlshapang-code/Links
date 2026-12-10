@@ -10,9 +10,9 @@
 
   1. TEXT      : <h1 class="name"> and <p class="tagline">  (further down in
                  the <body>, both marked with EDIT comments)
-  2. LINKS     : all six href attributes inside <nav> are filled in already.
-                 They sit together in one contiguous block if you need to
-                 swap any of them later.
+  2. LINKS     : profile hrefs live inside <nav>; DJ set hrefs live in the
+                 <aside class="sets"> right after it. Add a new set by
+                 copying one of its <li> rows.
   3. META      : <title>, <meta name="description">, and the og:/twitter:
                  tags just below (swap YOUR_SITE_URL and the og-image path)
   4. BOOKING   : the "Book Now" form near the end of <body> already POSTs to
@@ -80,12 +80,16 @@
   .row--schedule   { --brand: #b98cff; --wash: rgba(185, 140, 255, .16); }  /*  7.7:1 */
   .row--linkedin   { --brand: #e9e0ff; --wash: rgba(233, 224, 255, .10); }  /* 15.7:1 */
   .row--epk        { --brand: #dacaff; --wash: rgba(218, 202, 255, .105); } /* 13.0:1 */
-  .row--soundcloud { --brand: #cbb4ff; --wash: rgba(203, 180, 255, .11); }  /* 10.8:1 */
-  .row--dnb        { --brand: #b18cff; --wash: rgba(177, 140, 255, .12); }  /*  7.6:1 */
   .row--github     { --brand: #a67cff; --wash: rgba(166, 124, 255, .13); }  /*  6.5:1 */
   .row--instagram  { --brand: #9a6bff; --wash: rgba(154, 107, 255, .14); }  /*  5.5:1 */
   .row--youtube    { --brand: #9366f7; --wash: rgba(147, 102, 247, .15); }  /*  5.1:1 */
   .row--twitch     { --brand: #8c61eb; --wash: rgba(140, 97, 235, .16);  }  /*  4.7:1 */
+
+  /* DJ Sets list — its own short walk down the same ramp */
+  .row--set1       { --brand: #dacaff; --wash: rgba(218, 202, 255, .105); } /* 13.0:1 */
+  .row--set2       { --brand: #cbb4ff; --wash: rgba(203, 180, 255, .11); }  /* 10.8:1 */
+  .row--set3       { --brand: #b18cff; --wash: rgba(177, 140, 255, .12); }  /*  7.6:1 */
+  .row--set4       { --brand: #a67cff; --wash: rgba(166, 124, 255, .13); }  /*  6.5:1 */
 
   /* ---------- reset ------------------------------------------------------- */
   *, *::before, *::after { box-sizing: border-box; }
@@ -497,6 +501,69 @@
     white-space: nowrap;
   }
 
+  /* ---------- DJ sets (scrolling list beside the link tree) -------------- */
+  .sets { margin: clamp(2rem, 8vw, 2.75rem) 0 0; }
+
+  .sets-title {
+    margin: 0 0 .875rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-family: var(--mono);
+    font-size: .6875rem;
+    font-weight: 500;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .sets-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-lift), transparent);
+  }
+
+  .sets-list {
+    max-height: 19rem;               /* stacked (mobile): ~4 rows, then scroll */
+    align-content: start;            /* rows keep their size; never stretch */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px;                    /* room for the focus ring inside the scroller */
+    margin: -4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-lift) transparent;
+  }
+  .sets-list::-webkit-scrollbar { width: 6px; }
+  .sets-list::-webkit-scrollbar-thumb { background: var(--line-lift); border-radius: 3px; }
+
+  /* wide screens: DJ Sets sits to the right of the link tree, same height */
+  @media (min-width: 54rem) {
+    .card {
+      max-width: calc(480px + 2.5rem + 320px);
+      display: grid;
+      grid-template-columns: 480px 320px;
+      column-gap: 2.5rem;
+    }
+    .card > * { grid-column: 1; }
+    .card > .sets {
+      grid-column: 2;
+      grid-row: 4;                   /* the <nav> row */
+      margin: 0;
+      position: relative;
+    }
+    /* taken out of flow so the nav alone sets the row height; the list
+       fills that height and scrolls once it has more rows than fit */
+    .card > .sets .sets-list {
+      position: absolute;
+      top: 2rem;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: none;
+      margin: -4px;
+    }
+  }
+
   /* ---------- footer ------------------------------------------------------ */
   .footer {
     margin: clamp(1.75rem, 7vw, 2.5rem) 0 0;
@@ -596,7 +663,7 @@
         </a>
       </li>
 
-      <!-- ===== THE SIX URLS — edit the href values below =================== -->
+      <!-- ===== PROFILE URLS — edit the href values below ================== -->
       <li class="row row--linkedin reveal" style="--i:4">
         <a href="https://www.linkedin.com/in/aaron-j-cazy-684170128/" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn — opens in a new tab">
           <span class="num" aria-hidden="true">02</span>
@@ -615,54 +682,36 @@
         </a>
       </li>
 
-      <li class="row row--soundcloud reveal" style="--i:6">
-        <a href="https://soundcloud.com/voidlord-shapang/ambient-set-example" target="_blank" rel="noopener noreferrer me" aria-label="Ambient Set Demo — opens in a new tab">
-          <span class="num" aria-hidden="true">04</span>
-          <svg class="glyph" aria-hidden="true" focusable="false"><use href="#i-soundcloud"></use></svg>
-          <span class="label">Ambient Set Demo</span>
-          <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
-        </a>
-      </li>
-
-      <li class="row row--dnb reveal" style="--i:7">
-        <a href="https://soundcloud.com/voidlord-shapang/demo" target="_blank" rel="noopener noreferrer me" aria-label="DnB-Rap Demo — opens in a new tab">
-          <span class="num" aria-hidden="true">05</span>
-          <svg class="glyph" aria-hidden="true" focusable="false"><use href="#i-soundcloud"></use></svg>
-          <span class="label">DnB-Rap Demo</span>
-          <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
-        </a>
-      </li>
-
-      <li class="row row--github reveal" style="--i:8">
+      <li class="row row--github reveal" style="--i:6">
         <a href="https://github.com/ShaperonesFoundation" target="_blank" rel="noopener noreferrer me" aria-label="GitHub — opens in a new tab">
-          <span class="num" aria-hidden="true">06</span>
+          <span class="num" aria-hidden="true">04</span>
           <svg class="glyph" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>
           <span class="label">GitHub</span>
           <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
         </a>
       </li>
 
-      <li class="row row--instagram reveal" style="--i:9">
+      <li class="row row--instagram reveal" style="--i:7">
         <a href="https://www.instagram.com/sha.pangg/" target="_blank" rel="noopener noreferrer me" aria-label="Instagram — opens in a new tab">
-          <span class="num" aria-hidden="true">07</span>
+          <span class="num" aria-hidden="true">05</span>
           <svg class="glyph" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg>
           <span class="label">Instagram</span>
           <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
         </a>
       </li>
 
-      <li class="row row--youtube reveal" style="--i:10">
+      <li class="row row--youtube reveal" style="--i:8">
         <a href="https://www.youtube.com/@VL.Shapang" target="_blank" rel="noopener noreferrer me" aria-label="YouTube — opens in a new tab">
-          <span class="num" aria-hidden="true">08</span>
+          <span class="num" aria-hidden="true">06</span>
           <svg class="glyph" aria-hidden="true" focusable="false"><use href="#i-youtube"></use></svg>
           <span class="label">YouTube</span>
           <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
         </a>
       </li>
 
-      <li class="row row--twitch reveal" style="--i:11">
+      <li class="row row--twitch reveal" style="--i:9">
         <a href="https://www.twitch.tv/shapangg" target="_blank" rel="noopener noreferrer me" aria-label="Twitch — opens in a new tab">
-          <span class="num" aria-hidden="true">09</span>
+          <span class="num" aria-hidden="true">07</span>
           <svg class="glyph" aria-hidden="true" focusable="false"><use href="#i-twitch"></use></svg>
           <span class="label">Twitch</span>
           <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
@@ -673,7 +722,50 @@
     </ul>
   </nav>
 
-  <p class="footer reveal" style="--i:12">Flock Fake Friends</p>
+  <!-- ===== DJ SETS — scrolls once the list outgrows the link tree ====== -->
+  <aside class="sets reveal" style="--i:10" aria-labelledby="sets-title">
+    <h2 class="sets-title" id="sets-title">DJ Sets</h2>
+    <ul class="links sets-list">
+      <li class="row row--set1">
+        <a href="https://soundcloud.com/voidlord-shapang/dj-weekly-reps-vol-002" target="_blank" rel="noopener noreferrer me" aria-label="DJ Weekly Reps Vol. 002 — opens in a new tab">
+          <span class="num" aria-hidden="true">01</span>
+          <svg class="glyph" aria-hidden="true" focusable="false"><use href="#i-soundcloud"></use></svg>
+          <span class="label">Reps Vol. 002</span>
+          <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
+        </a>
+      </li>
+
+      <li class="row row--set2">
+        <a href="https://soundcloud.com/voidlord-shapang/reps-vol-001" target="_blank" rel="noopener noreferrer me" aria-label="Reps Vol. 001 — opens in a new tab">
+          <span class="num" aria-hidden="true">02</span>
+          <svg class="glyph" aria-hidden="true" focusable="false"><use href="#i-soundcloud"></use></svg>
+          <span class="label">Reps Vol. 001</span>
+          <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
+        </a>
+      </li>
+
+      <li class="row row--set3">
+        <a href="https://soundcloud.com/voidlord-shapang/ambient-set-example" target="_blank" rel="noopener noreferrer me" aria-label="Ambient Set Demo — opens in a new tab">
+          <span class="num" aria-hidden="true">03</span>
+          <svg class="glyph" aria-hidden="true" focusable="false"><use href="#i-soundcloud"></use></svg>
+          <span class="label">Ambient Set</span>
+          <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
+        </a>
+      </li>
+
+      <li class="row row--set4">
+        <a href="https://soundcloud.com/voidlord-shapang/demo" target="_blank" rel="noopener noreferrer me" aria-label="DnB-Rap Demo — opens in a new tab">
+          <span class="num" aria-hidden="true">04</span>
+          <svg class="glyph" aria-hidden="true" focusable="false"><use href="#i-soundcloud"></use></svg>
+          <span class="label">DnB-Rap Set</span>
+          <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
+        </a>
+      </li>
+
+    </ul>
+  </aside>
+
+  <p class="footer reveal" style="--i:11">Flock Fake Friends</p>
 
 </main>
 
